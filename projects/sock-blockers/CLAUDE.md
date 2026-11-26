@@ -26,5 +26,11 @@ applies; the rules here are sock-blockers-only.
   (the "3"), 0.6 mm deep on a solid board. `check_overhangs` reports one
   ~7 mm² near-flat region at z ≈ 0.6, made of the voronoi roof's sliver facets
   where the bottom bevel meets the straight side. Slicers don't see either.
+- `pattern="honeycomb"` places whole cells only. `cell_ok()` tests 13
+  sample points of each hexagon (centre, corners, edge midpoints) against the
+  outline, the lines and the cuff side. Testing the circumcircle alone
+  wasted about half the cells. `cells()` tries `phases`² grid offsets and
+  keeps the fullest, which makes a render take about 12 s. Exports carry a
+  `-honeycomb` suffix.
 - Bed fit was computed against a 256 mm bed (see README). Re-derive the
   rotation table if the outline changes.

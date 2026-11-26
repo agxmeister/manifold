@@ -18,6 +18,7 @@ sock-blockers/
 
 | `size`  | Height x width (mm) | Export                       |
 | ------- | ------------------- | ---------------------------- |
+| `28/29` | 210 x 110 (child)   | `blocker-blocker-28-29.stl`  |
 | `36/37` | 250 x 150           | `blocker-blocker-36-37.stl`  |
 | `38/39` | 260 x 160           | `blocker-blocker-38-39.stl`  |
 | `40/41` | 270 x 170           | `blocker-blocker-40-41.stl`  |
@@ -30,6 +31,9 @@ photo were traced, scaled to the same box and averaged. They agree to within
 the hole and label positions were picked off the same photo. That one shape
 is stretched to each size's height and width. The hole and the label keep
 their own size.
+
+The child size 28/29 is not in the photo. It carries the set's 10 mm per
+size step down four steps from 36/37.
 
 Print **two of a size** for a pair.
 
@@ -45,6 +49,25 @@ At the top of `models/blocker/blocker.scad`:
 | `hole_d`     | 8        | hang hole (mm)                             |
 | `groove_w` / `groove_d` | 0.8 / 0.6 | engraved lines (mm)          |
 | `label_size` / `label_d` | 9 / 0.6  | engraved size label (mm)      |
+| `pattern`    | `"solid"`| `"solid"` board, or `"honeycomb"` holes    |
+| `cell` / `web` | 12 / 3 | honeycomb hexagon across flats / bar between them (mm) |
+| `rim` / `keep` | 6 / 3  | honeycomb solid band along the edge / either side of each line (mm) |
+
+### Honeycomb
+
+`pattern = "honeycomb"` cuts hexagonal holes through the board, which makes
+it lighter and lets the sock dry from both sides. Only whole hexagons are
+cut. Each one stays `rim` from the edge and `keep` from every engraved line,
+so the lines stay unbroken. The tag above the cuff line stays solid. The
+hole edges get the same 45° bevel as the outline, so they don't catch yarn.
+The grid's offset is picked from 16 tries to fit the most cells, so each
+size gets its own layout. Export it with a `-honeycomb` suffix:
+
+```
+openscad --enable=roof -D 'size="40/41"' -D 'pattern="honeycomb"' \
+  -o projects/sock-blockers/exports/blocker-blocker-40-41-honeycomb.stl \
+  projects/sock-blockers/models/blocker/blocker.scad
+```
 
 Add a size by adding a `[label, height, width]` row to `sizes`.
 
@@ -63,7 +86,7 @@ openscad --enable=roof -D 'size="40/41"' \
 
 - Prints flat on its back, engraving up. No supports and no brim needed.
   The bottom bevel is a 45° ramp.
-- **Bed fit on a 256 x 256 mm bed:** 36/37 fits straight. Every larger size
+- **Bed fit on a 256 x 256 mm bed:** 28/29 and 36/37 fit straight. Every larger size
   is taller than the bed, so turn it in the slicer:
 
   | Size  | Turn it by      | Footprint at the first angle |
