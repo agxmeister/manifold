@@ -19,6 +19,10 @@ fills it.
 advent-chimney/
   models/
     fireplace/fireplace.scad   # ground floor, where the surprises land   (print 1)
+    fireplace/hearth.scad      #   or the same fireplace in three single-colour pieces:
+    fireplace/bricks.scad      #   hearth, bricks, mantel                 (print 1 each)
+    fireplace/mantel.scad
+    fireplace/shape.scad       #   the fireplace's geometry, shared by all four (renders nothing)
     section/section.scad       # one chimney section, all identical       (print 24)
     gate/gate.scad             # the pull-out floor, numbered             (print 1 per day: -D day=N)
     cloud/cloud.scad           # the snow cloud on top                    (print 1)
@@ -33,6 +37,9 @@ advent-chimney/
 | Component   | Print size (as exported)  | Prints on                    | Count |
 | ----------- | ------------------------- | ---------------------------- | ----- |
 | `fireplace` | 200 x 140 x 149.5 mm      | its bottom, as it stands     | 1     |
+| ...or split: `hearth` | 200 x 140 x 10 mm (pegs included) | its bottom       | 1     |
+| `bricks`    | 160 x 100 x 143.5 mm      | its bottom, as it stands     | 1     |
+| `mantel`    | 176 x 108 x 14 mm         | the corbel's underside       | 1     |
 | `section`   | 100 x 70 x 44.3 mm        | its bottom, as it stands     | 24    |
 | `gate`      | 100 x 73.6 x 16 mm        | the plate, band standing up  | 24 (days 1 to 24) |
 | `cloud`     | 161 x 88 x 77 mm          | its flat underside           | 1     |
@@ -152,6 +159,9 @@ the top of its file.
 | `flakes`      | cloud     | 4 flakes | snowflakes, as `[x, z, size, turn]`                   |
 | `flake_w` / `flake_d` | cloud | 1.4 / 1.2 | snowflake arm width and inlay depth          |
 | `accent`      | fireplace, cloud | false | write the colour parts instead of one solid  |
+| `peg_d` / `peg_h` | fireplace | 5 / 4 | split pieces' locating pegs: diameter, height          |
+| `peg_gap` / `peg_top` | fireplace | 0.1 / 0.3 | peg to hole wall per side / hole deeper than the peg |
+| `neck_gap`    | fireplace | 0.2     | split mantel's cut-out round the chimney neck, per side |
 
 ## Printing
 
@@ -169,6 +179,11 @@ All parts print without support. PLA, 0.2 mm layers, 15 % infill.
   plate only" also works, the arch is the only overhang reaching the plate). It's the
   base of a 1.18 m tower, so give it 3 walls and 20 % infill or more for
   weight.
+- **hearth**, **bricks**, **mantel** (the split fireplace): each upright, as
+  it stands. The hearth is a flat slab; the bricks piece has the same arch as
+  the whole fireplace (same support note, and 3 walls / 20 % infill for
+  weight); the mantel stands on its corbel's underside, and the corbel is a
+  45° ramp off the bed.
 - **cloud**: on its flat underside, the plug and the skirt round it on the
   bed. Each puff stands on a 45° cone.
 
@@ -197,3 +212,34 @@ python3 tools/multicolor-3mf.py raw.3mf projects/advent-chimney/exports/fireplac
 Do the same for `cloud`. In Creality Print the result loads as one object
 with its parts already on filaments 1, 2 and 3. Set those slots to the
 colours you want, and don't move the parts.
+
+### Without a multicolour printer
+
+The fireplace also comes as three pieces, one per colour, that stack into the
+same fireplace: print `hearth` in grey, `bricks` in red and `mantel` in brown.
+The cuts are the colour boundaries, so it looks the same as the multicolour
+print.
+
+```sh
+for p in hearth bricks mantel; do
+  openscad -o projects/advent-chimney/exports/fireplace-$p.stl projects/advent-chimney/models/fireplace/$p.scad
+done
+```
+
+- **hearth** is the slab under everything, the paving and the firebox floor
+  included. Four pegs (5 mm) stand on it where the body's side walls go.
+- **bricks** is the body above the hearth. Its chimney walls carry on up as a
+  **neck** through the mantel, so the stub and the day 1 pocket belong to it.
+  Its bottom has holes for the hearth's pegs. The pegs are not symmetric front
+  to back, so it only goes on facing the right way. Two pegs stand on its top.
+- **mantel** is a U: the chimney stands at the back, so its cut-out is open at
+  the back. Drop it over the neck onto the bricks. The neck holds it sideways
+  and from behind, and the two pegs hold it from the front.
+
+The pegs have 0.1 mm per side and push in by hand. The pieces hold together
+under the chimney's weight. A drop of glue in each peg hole makes the joints
+permanent.
+
+The cloud has no split version yet. With `accent` off it prints in one
+colour, and the snowflakes can be painted on.
+
