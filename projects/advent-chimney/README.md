@@ -26,6 +26,8 @@ advent-chimney/
     section/section.scad       # one chimney section, all identical       (print 24)
     gate/gate.scad             # the pull-out floor, numbered             (print 1 per day: -D day=N)
     cloud/cloud.scad           # the snow cloud on top                    (print 1)
+    cloud/snowflake.scad       #   its snowflakes, printed apart for `split = true` (print 1 plate)
+    cloud/shape.scad           #   the cloud's geometry, shared by both (renders nothing)
   lib/
     chimney.scad   # chimney size, bricks, the stacking joint, gate fit (renders nothing)
   exports/         # generated meshes (gitignored): section-section.stl, gate-gate-01.stl, ...
@@ -43,6 +45,7 @@ advent-chimney/
 | `section`   | 100 x 70 x 44.3 mm        | its bottom, as it stands     | 24    |
 | `gate`      | 100 x 73.6 x 16 mm        | the plate, band standing up  | 24 (days 1 to 24) |
 | `cloud`     | 161 x 88 x 77 mm          | its flat underside           | 1     |
+| `snowflake` | 114 x 24 x 5 mm (4 flakes) | each flake's flat back      | 1 plate (`split` only) |
 
 Assembled, it is about 1.18 m tall: fireplace 150 mm to the stub's top, 24
 sections of 40 mm, then the cloud.
@@ -159,6 +162,9 @@ the top of its file.
 | `flakes`      | cloud     | 4 flakes | snowflakes, as `[x, z, size, turn]`                   |
 | `flake_w` / `flake_d` | cloud | 1.4 / 1.2 | snowflake arm width and inlay depth          |
 | `accent`      | fireplace, cloud | false | write the colour parts instead of one solid  |
+| `split`       | cloud     | false   | pockets for separately printed snowflakes              |
+| `flake_gap`   | cloud     | 0.1     | loose snowflake to pocket wall, per side and behind it |
+| `flake`       | snowflake | 0       | which snowflake to write, 1 to 4; 0 writes all four in a row |
 | `peg_d` / `peg_h` | fireplace | 5 / 4 | split pieces' locating pegs: diameter, height          |
 | `peg_gap` / `peg_top` | fireplace | 0.1 / 0.3 | peg to hole wall per side / hole deeper than the peg |
 | `neck_gap`    | fireplace | 0.2     | split mantel's cut-out round the chimney neck, per side |
@@ -240,6 +246,25 @@ The pegs have 0.1 mm per side and push in by hand. The pieces hold together
 under the chimney's weight. A drop of glue in each peg hole makes the joints
 permanent.
 
-The cloud has no split version yet. With `accent` off it prints in one
-colour, and the snowflakes can be painted on.
+The cloud's snowflakes print apart, in the second filament, and press into
+pockets in its front:
+
+```sh
+openscad -D split=true -o projects/advent-chimney/exports/cloud-cloud-split.stl projects/advent-chimney/models/cloud/cloud.scad
+openscad -o projects/advent-chimney/exports/cloud-snowflake.stl projects/advent-chimney/models/cloud/snowflake.scad
+```
+
+- A loose snowflake is the inlay of the multicolour version with a **flat
+  back**: its front follows the cloud's curve and sits flush, its back is a
+  plane 1.2 mm (`flake_d`) behind the puff's surface at the flake's tips. So
+  it is 1.2 mm thick at the tips and 3 to 5 mm in the middle, and prints on
+  that back, the curved front up, no support.
+- The pocket is the flake's outline plus 0.1 mm per side, straight into the
+  cloud. Its slots are no wider than an arm, so they bridge; the cloud still
+  prints on its underside with no support.
+- `snowflake.scad` writes all four in one row, **in their order across the
+  cloud**, left to right as you look at its front. They differ in size and
+  curve, so each fits only its own pocket: keep them in that order when you
+  take them off the plate. `-D flake=N` writes just number N (1 to 4).
+- Press each flake in with a thumb; a drop of glue keeps it for good.
 
