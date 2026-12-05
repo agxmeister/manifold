@@ -28,6 +28,7 @@ advent-chimney/
     cloud/cloud.scad           # the snow cloud on top                    (print 1)
     cloud/snowflake.scad       #   its snowflakes, printed apart for `split = true` (print 1 plate)
     cloud/shape.scad           #   the cloud's geometry, shared by both (renders nothing)
+    shelf/shelf.scad           # wooden shelf that holds the chimney to the wall (print 1 to 3)
   lib/
     chimney.scad   # chimney size, bricks, the stacking joint, gate fit (renders nothing)
   exports/         # generated meshes (gitignored): section-section.stl, gate-gate-01.stl, ...
@@ -46,6 +47,7 @@ advent-chimney/
 | `gate`      | 100 x 73.6 x 16 mm        | the plate, band standing up  | 24 (days 1 to 24) |
 | `cloud`     | 161 x 88 x 77 mm          | its flat underside           | 1     |
 | `snowflake` | 114 x 24 x 5 mm (4 flakes) | each flake's flat back      | 1 plate (`split` only) |
+| `shelf`     | 139 x 89.5 x 24 mm        | its underside, top up        | 1 to 3 |
 
 Assembled, it is about 1.18 m tall: fireplace 150 mm to the stub's top, 24
 sections of 40 mm, then the cloud.
@@ -123,6 +125,34 @@ no support. The grain is spaced so no ridge between grooves is thinner than
 tall, an even number, so the running bond carries on unbroken from one
 section to the next. The joint between two sections falls on a mortar line.
 
+**Shelf.** The chimney is tall and narrow, and tips easily. A shelf holds it
+to the wall. It is a wooden slab, 7 mm thick, with a cut-out the chimney
+stands in: it runs 19 mm in front of the chimney (half of what the mantel
+does) and the same 19 mm out at each side, back to the wall. A 3 mm rail stands on the
+slab against the wall at each side of the chimney, 24 mm tall. Stick the
+rails' backs, two 19 x 24 mm faces, to the wall with double-sided tape. The
+rails are beside the chimney, clear of the gates, so `rail_h` can be any
+height. The chimney stands loose in the
+cut-out, with 0.5 mm at the front and each side, so it can't lean forward or
+sideways.
+
+The shelf sits on the bricks between two gate bands. A band leaves 24 mm of
+bricks free under the next one. The shelf touches no gate, so the gates pull
+out as before. A gate band is wider than the cut-out, so a section with its
+gate in doesn't pass through a shelf: put the shelves on as you build the
+chimney up. Once the gates above a shelf are out, the sections lift straight
+up through it.
+
+Two shelves hold the full chimney well: one about a third of the way up and
+one about two thirds up.
+
+The slab is wood like the mantel. Its front is a live edge wandering in by up
+to 1.5 mm. Grain lines are cut 0.4 mm deep across the top, bending round
+three knots (one in front, one in each side run), and stop 1.2 mm short of
+the cut-out. Two wavy V grooves run along the front and both ends, and six
+up each rail's front.
+`-D seed=N` gives each shelf its own grain and knots.
+
 ## Parameters
 
 The shared sizes live in `lib/chimney.scad`. Each model's own settings are at
@@ -168,6 +198,14 @@ the top of its file.
 | `peg_d` / `peg_h` | fireplace | 5 / 4 | split pieces' locating pegs: diameter, height          |
 | `peg_gap` / `peg_top` | fireplace | 0.1 / 0.3 | peg to hole wall per side / hole deeper than the peg |
 | `neck_gap`    | fireplace | 0.2     | split mantel's cut-out round the chimney neck, per side |
+| `shelf_t`     | shelf     | 7       | shelf slab thickness                                   |
+| `front` / `side` | shelf  | 19 / 19 | how far the shelf reaches in front of the chimney, and out at each side (the taped width) |
+| `rail_h` / `rail_t` | shelf | 24 / 3 | the taped rails: height from the slab's underside, thickness |
+| `gap`         | shelf     | 0.5     | cut-out to the bricks, at the front and each side      |
+| `tape_t`      | shelf     | 0       | sets the shelf's back this far in front of the wall plane, for thick tape; never more than the tape really is |
+| `seed`        | shelf     | 1       | this shelf's grain and knots                           |
+| `wood` (shelf) | shelf    | true    | live-edge wooden slab with grain; false for a plain one |
+| `grain_p` / `grain_z` (shelf) | shelf | 4 / 2 lines | top grain lines' spacing; edge grain lines' heights above the underside |
 
 ## Printing
 
@@ -190,13 +228,16 @@ All parts print without support. PLA, 0.2 mm layers, 15 % infill.
   the whole fireplace (same support note, and 3 walls / 20 % infill for
   weight); the mantel stands on its corbel's underside, and the corbel is a
   45° ramp off the bed.
+- **shelf**: on its underside, top up, the rails standing. The top grain is open upward and the
+  edge grooves have 45° roofs. One per shelf, each with its own grain:
+  `openscad -D seed=2 -o projects/advent-chimney/exports/shelf-shelf-2.stl projects/advent-chimney/models/shelf/shelf.scad`.
 - **cloud**: on its flat underside, the plug and the skirt round it on the
   bed. Each puff stands on a 45° cone.
 
 ## Colour
 
-The fireplace and the cloud print multicolour. The sections and gates are
-one colour.
+The fireplace and the cloud print multicolour. The sections, gates and
+shelves are one colour.
 
 | Part        | Filament 1 | Filament 2                   | Filament 3                     | Swaps per print |
 | ----------- | ---------- | ---------------------------- | ------------------------------ | --------------- |
