@@ -128,7 +128,7 @@ section to the next. The joint between two sections falls on a mortar line.
 **Shelf.** The chimney is tall and narrow, and tips easily. A shelf holds it
 to the wall. It is a wooden slab, 7 mm thick, with a cut-out the chimney
 stands in: it runs 19 mm in front of the chimney (half of what the mantel
-does) and the same 19 mm out at each side, back to the wall. A 3 mm rail stands on the
+does) and the same 19 mm out at each side, back to the wall. A rail as thick as the slab, 7 mm, stands on the
 slab against the wall at each side of the chimney, 24 mm tall. Stick the
 rails' backs, two 19 x 24 mm faces, to the wall with double-sided tape. The
 rails are beside the chimney, clear of the gates, so `rail_h` can be any
@@ -200,7 +200,7 @@ the top of its file.
 | `neck_gap`    | fireplace | 0.2     | split mantel's cut-out round the chimney neck, per side |
 | `shelf_t`     | shelf     | 7       | shelf slab thickness                                   |
 | `front` / `side` | shelf  | 19 / 19 | how far the shelf reaches in front of the chimney, and out at each side (the taped width) |
-| `rail_h` / `rail_t` | shelf | 24 / 3 | the taped rails: height from the slab's underside, thickness |
+| `rail_h` / `rail_t` | shelf | 24 / `shelf_t` (7) | the taped rails: height from the slab's underside, thickness |
 | `gap`         | shelf     | 0.5     | cut-out to the bricks, at the front and each side      |
 | `tape_t`      | shelf     | 0       | sets the shelf's back this far in front of the wall plane, for thick tape; never more than the tape really is |
 | `seed`        | shelf     | 1       | this shelf's grain and knots                           |

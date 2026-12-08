@@ -29,7 +29,8 @@ shelf_t = 7;        // slab thickness, up the chimney
 front   = 19;       // how far the slab reaches in front of the cut-out (half
                     //   of what the mantel does in front of the chimney, 38)
 rail_h  = 24;       // height of the taped faces, from the slab's underside
-rail_t  = 3;        // thickness of the rails that make them
+rail_t  = shelf_t;  // thickness of the rails that make them: as thick as
+                    //   the slab (3 printed too easy to break off it)
 side    = 19;       // how far it reaches out at each side: the taped width
 gap     = 0.5;      // cut-out to the bricks, at the front and each side
 tape_t  = 0;        // sets the shelf's back this far in front of the wall
