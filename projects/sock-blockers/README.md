@@ -18,12 +18,12 @@ sock-blockers/
 
 | `size`  | Height x width (mm) | Export                       |
 | ------- | ------------------- | ---------------------------- |
-| `28/29` | 210 x 110 (child)   | `blocker-blocker-28-29.stl`  |
-| `36/37` | 250 x 150           | `blocker-blocker-36-37.stl`  |
-| `38/39` | 260 x 160           | `blocker-blocker-38-39.stl`  |
-| `40/41` | 270 x 170           | `blocker-blocker-40-41.stl`  |
-| `42/43` | 280 x 180           | `blocker-blocker-42-43.stl`  |
-| `44/45` | 290 x 190           | `blocker-blocker-44-45.stl`  |
+| `28/29` | 210 x 131 (child)   | `blocker-blocker-28-29.stl`  |
+| `36/37` | 250 x 178           | `blocker-blocker-36-37.stl`  |
+| `38/39` | 260 x 190           | `blocker-blocker-38-39.stl`  |
+| `40/41` | 270 x 202           | `blocker-blocker-40-41.stl`  |
+| `42/43` | 280 x 214           | `blocker-blocker-42-43.stl`  |
+| `44/45` | 290 x 226           | `blocker-blocker-44-45.stl`  |
 
 The outline is **traced from the product photo**. All five boards in the
 photo were traced, scaled to the same box and averaged. They agree to within
@@ -32,8 +32,12 @@ the hole and label positions were picked off the same photo. That one shape
 is stretched to each size's height and width. The hole and the label keep
 their own size.
 
-The child size 28/29 is not in the photo. It carries the set's 10 mm per
-size step down four steps from 36/37.
+Height is sole to tag top; width is the foot, heel back to toe tip. The
+heights are the photo set's. Its widths were 3 cm short in the foot (38/39
+was 160 mm and should be 190 mm), so every width is scaled by 190/160.
+
+The child size 28/29 is not in the photo. Its height carries the set's 10 mm
+per size step down four steps from 36/37; its width is scaled like the rest.
 
 Print **two of a size** for a pair.
 
@@ -91,12 +95,13 @@ openscad --enable=roof -D 'size="40/41"' \
 
   | Size  | Turn it by      | Footprint at the first angle |
   | ----- | --------------- | ---------------------------- |
-  | 38/39 | 8.5° to 39.5°   | 172 x 249 mm                 |
-  | 40/41 | 14° to 33.5°    | 195 x 250 mm                 |
-  | 42/43 | 18.5° to 29°    | 219 x 250 mm                 |
-  | 44/45 | 22.5° to 25°    | 243 x 249 mm                 |
+  | 38/39 | 7.5° to 29.5°   | 200 x 250 mm                 |
+  | 40/41 | 13° to 24°      | 219 x 250 mm                 |
+  | 42/43 | 17.5° to 19.5°  | 244 x 250 mm                 |
+  | 44/45 | does not fit    | 257.5 x 257.5 mm at best (18°) |
 
   The ranges keep the board inside 250 mm, which leaves 3 mm on each side.
-  44/45 fits best at about 24° (246 x 246 mm).
+  42/43 fits best at about 18.7° (247 x 247 mm). 44/45 is 1.5 mm too big for
+  a 256 mm bed at any angle.
 - 3 walls and 15–20 % infill are plenty. PETG takes warm, wet wool better
   than PLA does.

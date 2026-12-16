@@ -1,9 +1,11 @@
 // Sock blocker — a flat sock-shaped board a freshly washed hand-knit sock is
 // pulled over to dry in shape. One flat part, printed lying on its back.
 //
-// Five sizes, as in the reference set (EU shoe size, overall height x width):
-//   "36/37" 250 x 150   "38/39" 260 x 160   "40/41" 270 x 170
-//   "42/43" 280 x 180   "44/45" 290 x 190
+// Sizes (EU shoe size, overall height x foot length heel-to-toe). Heights
+// are the reference set's; its widths came out 3 cm short at 38/39, so every
+// width is scaled by 190/160:
+//   "36/37" 250 x 178   "38/39" 260 x 190   "40/41" 270 x 202
+//   "42/43" 280 x 214   "44/45" 290 x 226
 //
 // The outline, the engraved lines and the hole/label positions are traced
 // from the reference photo (outline.scad, unit box) and stretched to each
@@ -35,12 +37,12 @@ $fn = 48;
 
 // [label, height, width]
 sizes = [
-    ["28/29", 210, 110],   // child size, extrapolated (10 mm per step)
-    ["36/37", 250, 150],
-    ["38/39", 260, 160],
-    ["40/41", 270, 170],
-    ["42/43", 280, 180],
-    ["44/45", 290, 190],
+    ["28/29", 210, 131],   // child size, extrapolated (10 mm per height step)
+    ["36/37", 250, 178],
+    ["38/39", 260, 190],
+    ["40/41", 270, 202],
+    ["42/43", 280, 214],
+    ["44/45", 290, 226],
 ];
 
 // ---- size lookup --------------------------------------------------------
