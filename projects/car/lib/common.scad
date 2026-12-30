@@ -16,7 +16,8 @@ outer_y   = 71.5;        // outer face of all four wheels
 // ---- Fits (per side) ----
 run_gap   = 0.3;    // anything that turns
 hex_gap   = 0.12;   // hub's hexagonal hole, over the shaft's nominal size
-grip_gap  = 0.07;   // the same for the removable starting handle
+grip_gap  = 0.17;   // the same for the removable starting handle: loose, its
+                    // split hub keeps it on
 shaft_slim = 0.13;  // shafts are this much under nominal, so a hub that turns with
                     // its shaft has hex_gap + shaft_slim = 0.25. Raise it if the
                     // parts will not slide on, lower it if they rattle: only the

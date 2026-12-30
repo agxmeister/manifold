@@ -117,7 +117,9 @@ do, because the engine block that normally does it is not there yet.
 7. **Front wheels.** Slip each knuckle over the end of the beam, arm backwards
    and on top. Push in the kingpin from above, then a bolt down through the arm
    and the rack.
-8. **Wheels.** Push on all four until they click. Push the handle on the front.
+8. **Wheels.** Push on all four until they click. Slide the handle on the
+   front, wide mouth first; its split hub springs open and grips the shaft. If it
+   falls off or goes on too hard, change `press` in `starting-handle.scad`.
 
 To take a wheel off, squeeze the two hooks in the middle of its hub together.
 
