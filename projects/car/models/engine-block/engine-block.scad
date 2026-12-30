@@ -26,21 +26,18 @@ module legs2d() for (s = [-1, 1]) scale([s, 1])
 
 // Hole for an engine bolt, coming from below, and the well its hooks open in. The
 // well is open upwards and outwards (+y), to reach the hooks. The seat they catch on
-// prints in the air, so, as in the wheels, the hole closes in steps: one pair of
-// straight strips per layer, each held at both ends.
+// prints in the air, so, as in the wheels, the hole closes in steps of straight
+// strips held at both ends: across the well, then along it, then over the corners.
 module bolt_well() {
     seat = bank_z1 - ceil((bank_z1 - foot_seat) / layer_h) * layer_h;   // on a whole layer
-    dirs = [90, 0, 45, 135];
-    module well2d() {
-        circle(r = well_r);
-        translate([-well_r, 0]) square([2 * well_r, 10]);
-    }
+    strips = [[90], [0], [45, 135]];
+    module well2d() translate([-well_r, -well_r]) square([2 * well_r, well_r + 10]);
     cylinder(r = bolt_hole, h = 60);
     translate([0, 0, seat]) linear_extrude(20) well2d();
-    for (i = [0:len(dirs) - 1])
+    for (i = [0:len(strips) - 1])
         translate([0, 0, seat - (i + 1) * layer_h]) linear_extrude(layer_h + 0.01) intersection() {
             well2d();
-            intersection_for (a = [for (j = [0:i]) dirs[j]])
+            intersection_for (a = [for (j = [0:i]) each strips[j]])
                 rotate(a) square([2 * bolt_hole, 40], center = true);
         }
 }
