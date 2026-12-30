@@ -65,6 +65,9 @@ is not for printing; `steer` (-7.5 to 7.5) and `crank` (degrees) move it.
 - Do not scale the parts in the slicer: the clearances would scale too.
 - Printed tyres slip on a smooth floor. TPU wheels, or a wide rubber band round
   each rear wheel, give grip.
+- The ledge inside each wheel's hub closes over the axle's pocket in two bridged
+  layers, drawn for 0.2 mm. For another height change `layer_h` in
+  `lib/common.scad`, and make `hub_ledge` a whole number of layers.
 
 **Fit test.** Print `steering-column`, `steering-pinion`, `steering-wheel` and
 one `keeper` first. The gear and the wheel should slide on by hand and click at

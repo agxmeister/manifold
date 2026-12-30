@@ -1,7 +1,13 @@
 // The wheel both axles use. z = 0 is the outer face, which prints on the bed.
+// children() is the bore's 2D outline.
+//
+// The axle's hooks catch on the ledge around the bore, which starts in the air, over
+// their pocket. A ring cannot print there, but straight strips held at both ends
+// can. So the bore closes in steps: strips[i] lists the directions in which layer i
+// adds a pair of strips, bore_w apart. The layer after the last has the bore whole.
 include <common.scad>
 
-module wheel(w, hub_z0, hub_z1, hub_r) {
+module wheel(w, hub_z1, hub_r, bore_w, strips) {
     difference() {
         union() {
             difference() {
@@ -19,9 +25,14 @@ module wheel(w, hub_z0, hub_z1, hub_r) {
             for (a = [0:72:359]) rotate(a) translate([0, -3.5, 0]) cube([wheel_r - 5, 7, 8]);
             cylinder(r = hub_r, h = hub_z1);
         }
-        // Pocket for the axle's hooks. Its roof is a ledge only 1-2 mm wide; it
-        // has to stay flat, the hooks catch on it.
-        translate([0, 0, -1]) cylinder(r = 6.8, h = hub_z0 + 1);
+        translate([0, 0, -1]) cylinder(r = pocket_r, h = hub_ledge + 1);
+        for (i = [0:len(strips) - 1])
+            translate([0, 0, hub_ledge + i * layer_h - 0.01]) linear_extrude(layer_h + 0.01)
+                intersection() {
+                    circle(r = pocket_r);
+                    intersection_for (a = [for (j = [0:i]) each strips[j]])
+                        rotate(a) square([bore_w, 4 * pocket_r], center = true);
+                }
         translate([0, 0, -1]) linear_extrude(200) children();
     }
 }

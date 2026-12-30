@@ -150,6 +150,10 @@ ring_r    = 22.6;
 ring_back = 16;     // ring's back face, from the middle of the car
 rear_in   = 46;     // rear wheel's inner face
 hub_out   = 66;     // rear hub's outer face; the axle's hooks sit beyond it
+layer_h   = 0.2;    // the wheels' ledges are built for this layer height
+hub_ledge = 5.6;    // depth of the pocket for the hooks, in whole layers: at least
+                    // outer_y - hub_out
+pocket_r  = 6.8;
 ax_block_hx = 10.2;
 ax_keep   = axle_z + shaft_seat / sqrt(3) + 0.3 + keeper_r;
 crank_x0  = 26;
