@@ -17,9 +17,10 @@ module wheel(w, hub_z1, hub_r, bore_w, strips) {
                     translate([0, 0, w - 1]) cylinder(r1 = wheel_r, r2 = wheel_r - 1, h = 1);
                 }
                 translate([0, 0, -1]) cylinder(r = wheel_r - 7, h = w + 2);
-                // tread: slanted grooves meeting in a V
+                // tread: slanted grooves meeting in a V, which points forward at the top of
+                // a left wheel
                 for (m = [0, 1]) translate([0, 0, m * w]) mirror([0, 0, m])
-                    linear_extrude(w / 2 + 0.01, twist = -8, slices = 16)
+                    linear_extrude(w / 2 + 0.01, twist = 8, slices = 16)
                         for (a = [0:15:359]) rotate(a) translate([wheel_r - 1.2, -0.9]) square([3, 1.8]);
             }
             for (a = [0:72:359]) rotate(a) translate([0, -3.5, 0]) cube([wheel_r - 5, 7, 8]);

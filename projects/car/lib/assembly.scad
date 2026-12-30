@@ -11,8 +11,8 @@ use <../models/starting-handle/starting-handle.scad>
 use <../models/bevel-pinion/bevel-pinion.scad>
 use <../models/ring-gear/ring-gear.scad>
 use <../models/rear-axle/rear-axle.scad>
-use <../models/rear-wheel/rear-wheel.scad>
-use <../models/front-wheel/front-wheel.scad>
+use <../models/rear-wheel/rear-wheel-shape.scad>
+use <../models/front-wheel/front-wheel-shape.scad>
 use <../models/knuckle/knuckle-shape.scad>
 use <../models/steering-rack/steering-rack.scad>
 use <../models/steering-pinion/steering-pinion.scad>

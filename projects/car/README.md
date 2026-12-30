@@ -39,8 +39,8 @@ rear wheels turn together. The handle pulls off when it is not needed.
 | `bevel-pinion` | `bevel-pinion` | 1 | its narrow end |
 | `ring-gear` | `ring-gear` | 1 | its back, teeth up |
 | `rear-axle` | `rear-axle` | 1 | lying down |
-| `rear-wheel` | `rear-wheel` | 2 | outer face |
-| `front-wheel` | `front-wheel` | 2 | outer face |
+| `rear-wheel` | `left`, `right` | 1 each | outer face |
+| `front-wheel` | `left`, `right` | 1 each | outer face |
 | `knuckle` | `left`, `right` | 1 each | front face |
 | `steering-rack` | `steering-rack` | 1 | its flat underside |
 | `steering-pinion` | `steering-pinion` | 1 | flat |
@@ -86,9 +86,9 @@ Anything already printed for the fit test counts towards stage 3.
 
 | Stage | Parts (copies) | Assembly steps | What works after it |
 |---|---|---|---|
-| 1. Rear drive | `frame` (1), `crankshaft` (1), `flywheel` (1), `bevel-pinion` (1), `ring-gear` (1), `rear-axle` (1), `rear-wheel` (2), `starting-handle` (1), `keeper` (3) | 1, 2, and 8 for the rear wheels and handle | the handle turns the rear wheels |
+| 1. Rear drive | `frame` (1), `crankshaft` (1), `flywheel` (1), `bevel-pinion` (1), `ring-gear` (1), `rear-axle` (1), rear wheel `left` (1) and `right` (1), `starting-handle` (1), `keeper` (3) | 1, 2, and 8 for the rear wheels and handle | the handle turns the rear wheels |
 | 2. Engine | `engine-block` (1), `piston` (4), `conrod` (4), `bolt` (4), and four 12 mm pieces of filament | 3, 4 | the pistons move |
-| 3. Steering | `steering-rack` (1), `steering-column` (1), `steering-pinion` (1), `steering-wheel` (1), knuckle `left` (1) and `right` (1), `front-wheel` (2), `kingpin` (2), `bolt` (2), `keeper` (2) | 5, 6, 7, and 8 for the front wheels | the front wheels steer |
+| 3. Steering | `steering-rack` (1), `steering-column` (1), `steering-pinion` (1), `steering-wheel` (1), knuckle `left` (1) and `right` (1), front wheel `left` (1) and `right` (1), `kingpin` (2), `bolt` (2), `keeper` (2) | 5, 6, 7, and 8 for the front wheels | the front wheels steer |
 
 After stage 1, turn the handle before printing more: the rear wheels should turn
 without jamming or skipping. Hold the crankshaft down near the front while you
@@ -117,7 +117,8 @@ do, because the engine block that normally does it is not there yet.
 7. **Front wheels.** Slip each knuckle over the end of the beam, arm backwards
    and on top. Push in the kingpin from above, then a bolt down through the arm
    and the rack.
-8. **Wheels.** Push on all four until they click. Slide the handle on the
+8. **Wheels.** Push on all four until they click. The V of the tread points
+   forward at the top of each wheel; if it points back, swap left and right. Slide the handle on the
    front, wide mouth first; its split hub springs open and grips the shaft. If it
    falls off or goes on too hard, change `press` in `starting-handle.scad`.
 
