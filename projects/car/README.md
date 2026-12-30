@@ -102,8 +102,10 @@ do, because the engine block that normally does it is not there yet.
 3. **Engine block.** Set it over the crankshaft. Push four bolts up through the
    frame from below.
 4. **Pistons.** Pin each conrod's small eye into a piston with 12 mm of
-   filament. Turn the engine until the throws point straight up and down, drop
-   each piston in from the top, open eye down, and push until it clicks.
+   filament. It is a loose fit; once the piston is in, the cylinder keeps the
+   pin from sliding out. Turn the engine until the throws point straight up and
+   down, drop each piston in from the top, open eye down, and push until it
+   clicks.
 5. **Rack.** Lay it across the frame behind the front beam, teeth up and on the
    left.
 6. **Steering column.** Click on the pinion (the end with two collars) and the

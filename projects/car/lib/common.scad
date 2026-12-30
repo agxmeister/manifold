@@ -122,6 +122,8 @@ foot_seat = frame_z + bolt_grip;       // 28.5
 crankpin_l = 7.5;
 rod_t     = 5;
 wrist_d   = 1.75;   // a piece of filament
+wrist_gap = 0.65;   // its hole in the piston is this much wider: it prints lying
+                    // down, so it closes up. The cylinder keeps the pin in.
 piston_up = 9;      // crown above the wrist pin
 piston_dn = 5;
 cyl_u     = [-24, -8, 8, 24];

@@ -8,7 +8,8 @@ module piston() difference() {
         translate([0, 0, piston_dn + piston_up - 0.6]) cylinder(r1 = piston_r, r2 = piston_r - 0.6, h = 0.6);
     }
     translate([-rod_t / 2 - 0.35, -5.2, -piston_dn - 1]) cube([rod_t + 0.7, 10.4, piston_dn + 1 + 4.2]);
-    rotate([0, 90, 0]) cylinder(d = wrist_d + 0.15, h = 40, center = true, $fn = 32);
+    // turned over, because the piston prints crown down
+    rotate([180, 0, 0]) teardrop((wrist_d + wrist_gap) / 2, 40);
     // two ring grooves
     for (z = [4.6, 6.6]) translate([0, 0, z]) rotate_extrude()
         polygon([[piston_r + 0.1, -0.5], [piston_r + 0.1, 0.5], [piston_r - 0.4, 0]]);
