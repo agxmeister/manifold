@@ -57,7 +57,7 @@ module group(n) {
     if (n == "rearwheels") for (s = [-1, 1]) scale([1, s, 1]) translate([rear_x, outer_y, axle_z])
         rotate([0, -crank / 2, 0]) rotate([90, 0, 0]) rear_wheel();
     if (n == "frontwheels") for (s = [-1, 1]) at_knuckle(s)
-        translate([0, outer_y - king_y, axle_z]) rotate([90, 0, 0]) front_wheel();
+        translate([0, outer_y + front_out - king_y, axle_z]) rotate([90, 0, 0]) front_wheel();
     if (n == "knuckles") for (s = [-1, 1]) at_knuckle(s) knuckle();
     if (n == "rack") translate([-arm_x, steer, 0]) steering_rack();
     if (n == "stpinion") on_col() rotate([0, 90, 0]) steering_pinion();

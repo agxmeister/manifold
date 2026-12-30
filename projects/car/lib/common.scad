@@ -28,8 +28,13 @@ face_gap  = 0.2;    // sideways play between a shoulder and its bearing
 shaft_seat = 8;     // crankshaft and rear axle, nominal size across flats
 shaft_af  = shaft_seat - 2 * shaft_slim;
 shaft_jr  = 4.3;    // the hexagon's corners are rounded to this where it runs
-stub_af   = 10;     // front wheel stubs
-stub_jr   = 5.35;
+stub_af   = 9.7;    // front wheel stubs
+stub_jr   = 5.35;   // nominal; the wheel's bore is run_gap over it
+stub_slim = 0.2;    // stubs are this much under nominal, so a front wheel turns with
+                    // run_gap + stub_slim = 0.5. Raise it if the wheels still turn
+                    // stiffly: only the knuckles have to be printed again.
+stub_r    = stub_jr - stub_slim;
+stub_play = 0.5;    // front wheel's play along its stub
 col_seat  = 6;      // steering column, nominal
 col_af    = col_seat - 2 * shaft_slim;
 col_jr    = 3.25;
@@ -66,7 +71,9 @@ lug_bot0  = lug_bot1 - lug_t;
 king_grip = lug_top1 - lug_bot0;
 spine_y0  = king_y + boss_r + 0.5;     // 48.2
 spine_y1  = spine_y0 + 4.8;            // 53
-front_in  = spine_y1 + 0.5;            // front wheel's inner face
+front_in  = spine_y1 + 0.5;            // front wheel's inner face, as the wheel is drawn
+front_out = 0.5;                       // the stub holds the wheel this much further out,
+                                       // so that it can lean without rubbing the spine
 
 // ---- Steering ----
 arm_x     = 16;     // tie bolts sit this far behind the kingpins

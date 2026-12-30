@@ -72,6 +72,9 @@ the end. If they will not go on, raise `shaft_slim` in `lib/common.scad`; if the
 rattle, lower it. It changes only the shafts, so printed gears, wheels and the
 frame stay good.
 
+The front wheels should spin freely on the knuckles' stubs. If they are stiff,
+raise `stub_slim` and print only the knuckles again.
+
 ## Print sequence
 
 Print the car in three stages. Each one adds something that works, and nothing

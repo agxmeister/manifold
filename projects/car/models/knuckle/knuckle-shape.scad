@@ -4,10 +4,20 @@ include <../../lib/common.scad>
 
 knuckle_front = stub_af / 2;    // this face lies on the bed
 
+// Stub's section. Under 45 degrees the bottom is cut straight: a round one would
+// droop there and rub in the wheel. Mirrored, because the stub's +z side is the
+// one that lies on the bed.
+module stub2d() mirror([0, 1]) intersection() {
+    sect2d(stub_af, stub_r);
+    let (h = -stub_af / 2, w = sqrt(stub_r * stub_r - h * h))
+        polygon([[-w, h], [w, h], [w + 20, h + 20], [-w - 20, h + 20]]);
+}
+
 // Origin on the kingpin's axis at ground level.
 module knuckle() {
     tip = 4.5;
-    e   = hub_out - king_y + 0.25;
+    in  = front_in + front_out - king_y;            // collar's face
+    e   = hub_out + front_out - king_y + stub_play;  // hooks
     y1  = spine_y1 - king_y;
     a   = atan(arm_out / arm_x);
     r_in  = norm([arm_x, max(0, arm_out - rack_s)]) - 0.4;
@@ -22,12 +32,12 @@ module knuckle() {
             }
             // stub: lies on the bed with its flat, corners sideways
             translate([0, 0, axle_z]) rotate([0, 0, 90]) rotate([90, 0, 0]) {
-                collar(y1 - 0.5, front_in - king_y, stub_af, 7.5);
-                journal(y1 - 1, e + 0.01, stub_af, stub_jr);
-                hooks(e, 0.65, tip) sect2d(stub_af, stub_jr);
+                collar(y1 - 0.5, in, stub_af, 7.5);
+                along_x(y1 - 1, e + 0.01) stub2d();
+                hooks(e, 0.8, tip) stub2d();
             }
         }
-        translate([0, 0, axle_z]) rotate([0, 0, 90]) rotate([90, 0, 0]) hook_slot(e + tip, 17, 3.2);
+        translate([0, 0, axle_z]) rotate([0, 0, 90]) rotate([90, 0, 0]) hook_slot(e + tip, e + tip - in, 2.2);
         // kingpin
         translate([0, 0, axle_z]) rotate([0, 0, 180]) rotate([0, -90, 0]) teardrop(bolt_hole, 100);
         // slot for the tie bolt
