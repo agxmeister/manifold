@@ -1,6 +1,7 @@
 # marker-holder
 
-A **cup for markers and pencils** that looks woven from twigs. Three designs:
+A **cup for markers and pencils**. Three designs look woven from twigs, one is
+for New Year and Christmas:
 
 - **cup** - a closed basket: upright stakes, one twig per row passing in front
   of one stake and behind the next, a twisted rope as the foot and the rim. The
@@ -11,20 +12,31 @@ A **cup for markers and pencils** that looks woven from twigs. Three designs:
 - **tapered-cup** - like the open cup, but narrow at the bottom, with thinner
   gaps and no two twigs alike: each has its own thickness, bends, knots and
   buds, and crosses its neighbours at random heights.
+- **winter-cup** - wide at the bottom and narrower at the top, so it stands
+  firmly. Fir trees with stars in snow drifts round a closed wall, snowflakes
+  cut right through it, the same rope as the foot and the rim. Two sizes.
 
 ```
 marker-holder/
   models/cup/cup.scad             # the closed basket, one piece
   models/open-cup/open-cup.scad   # the open one, one piece
   models/tapered-cup/tapered-cup.scad   # the tapered one, one piece
-  lib/tube.scad                   # the mesh of a twig, for the open ones
+  models/winter-cup/winter-cup.scad     # the New Year one, one piece
+  lib/tube.scad                   # the mesh of a twig or a rope strand
   exports/                        # generated meshes (gitignored)
   previews/                       # generated .png renders (gitignored)
 ```
 
-All are 100 mm tall. The closed cup is about 100 mm across and the open one
+The twig cups are 100 mm tall. The closed cup is about 100 mm across and the open one
 94 mm, both 76 mm clear inside. The tapered one is 74 mm across at the foot and
 96 mm at the rim, 58 and 80 mm clear inside.
+
+The winter cup:
+
+| `size` | Height | Across the foot | Clear inside, bottom / rim |
+| --- | --- | --- | --- |
+| `standard` | 100 mm | 102 mm | 92 / 71 mm |
+| `big` | 130 mm | 132 mm | 120 / 91 mm |
 
 ## Parameters
 
@@ -76,6 +88,19 @@ In `models/tapered-cup/tapered-cup.scad`:
 After changing the randomness or the seed, check that the export is one piece
 and that the slicer shows no steep overhangs.
 
+In `models/winter-cup/winter-cup.scad` (the picture is drawn in millimetres of
+the standard size and grows with the cup; the wall, the floor and `web` do not):
+
+| Variable | Default | What it sets |
+| --- | --- | --- |
+| `size` / `big` | "standard" / 1.3 | which size, and how much bigger the big one is |
+| `std_height` / `std_bottom_d` / `std_top_d` | 100 / 92 / 76 | height, clear width inside at the bottom / top; the rim's rope takes about 5 mm of the top |
+| `wall_t` / `floor_t` | 2.2 / 2.6 | wall and floor thickness |
+| `tall` / `small` | 5 numbers each | heights of the tree tops |
+| `tree_h` / `needle_d` / `star_h` / `drift_h` | 2.1 / 0.4 / 1.9 / 1.6 | how far trees stand out, depth of their needle lines, stars, snow drifts |
+| `flake_r` / `flakelet_r` / `web` | 10.5 / 5 / 1.2 | size of the snowflakes, thinnest bridge inside a big one |
+| `rope_turns` | 11 | twists of the rope round the cup |
+
 ## Building
 
 ```
@@ -85,13 +110,19 @@ openscad --export-format binstl -o projects/marker-holder/exports/open-cup-open-
   projects/marker-holder/models/open-cup/open-cup.scad
 openscad --export-format binstl -o projects/marker-holder/exports/tapered-cup-tapered-cup.stl \
   projects/marker-holder/models/tapered-cup/tapered-cup.scad
+for s in standard big; do
+  openscad --export-format binstl -D "size=\"$s\"" \
+    -o projects/marker-holder/exports/winter-cup-winter-cup-$s.stl \
+    projects/marker-holder/models/winter-cup/winter-cup.scad
+done
 ```
 
 ## Printing
 
 - Standing on its foot, as exported. No supports, no brim.
 - 0.4 mm nozzle, 0.2 mm layers, 3 walls, 10-15 % infill. Not vase mode.
-- Wood-filled or matt brown filament suits it best.
+- Wood-filled or matt brown filament suits the twig cups best.
+- The winter cup's snowflake slots are bridged by the slicer; keep supports off.
 - The open and the tapered cup print as thin columns: use 4 walls so the twigs come out
   solid, and slow down if they wobble. The rim bridges the 5-7 mm between
   twigs, so its underside may be a little rough. Expect some stringing; dry
